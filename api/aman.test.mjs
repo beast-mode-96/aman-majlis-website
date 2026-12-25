@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { canMessage, amanCheck, adSlot, FRIEND_LIMIT } from "./aman.mjs";
+let n=0; const eq=(a,b)=>{assert.deepEqual(a,b);n++;};
+eq(FRIEND_LIMIT,500);
+eq(canMessage({sameCity:true}).allowed,true);
+eq(canMessage({sameCity:false,mutualRequest:false}).allowed,false);
+eq(canMessage({mutualRequest:true,friendCount:500}).reason,"friend_limit_500");
+eq(canMessage({mutualRequest:true,friendCount:499}).allowed,true);
+eq(amanCheck("I got the job, Alhamdulillah").verdict,"allow");
+eq(amanCheck("Job offer, send money now").verdict,"reject");
+eq(amanCheck("Call me on +971 50 123 4567").verdict,"hold");
+eq(amanCheck("").verdict,"reject");
+eq(adSlot(10,{labelled:true}),true); eq(adSlot(10),false); eq(adSlot(9,{labelled:true}),false);
+console.log(`aman.test.mjs ${n}/${n} pass`);
