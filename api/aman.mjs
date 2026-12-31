@@ -2,7 +2,8 @@
 // Private messages and customer data stay on the device; server re-checks.
 export const FRIEND_LIMIT = 500;
 export function canMessage({ sameCity = false, mutualRequest = false, friendCount = 0 } = {}) {
-  if (sameCity === true) return { allowed: true, reason: "city_circle" };
+  if (!Number.isSafeInteger(friendCount) || friendCount < 0) return { allowed: false, reason: "friend_count_invalid" };
+if (sameCity === true) return { allowed: true, reason: "city_circle" };
   if (mutualRequest !== true) return { allowed: false, reason: "mutual_request_required" };
   if (!Number.isSafeInteger(friendCount) || friendCount < 0) return { allowed: false, reason: "friend_count_invalid" };
   if (friendCount >= FRIEND_LIMIT) return { allowed: false, reason: "friend_limit_500" };
